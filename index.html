@@ -2,9 +2,9 @@
 <html lang="zh-Hant-TW"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>小狗鐵盒餅乾團購</title>
-<meta name="claude:search" content="泰國 S&P 小狗塗鴉鐵盒餅乾的團購下單頁。可以把鐵盒一盒盒疊高，看一隻會隨庫存變短的像素長狗，翻歷代包裝圖鑑，再選 7-11 門市下單。黃色為主、像素字風格。">
-<meta name="description" content="泰國 S&P 奶油小圓餅乾，小狗塗鴉鐵盒 NT$450，限量 30 盒。">
-<meta property="og:title" content="狗很潦草，但有點可愛｜小狗鐵盒餅乾團購"><meta property="og:description" content="泰國 S&P 奶油小圓餅乾，NT$450／盒，限量 30 盒"><meta property="og:type" content="website"><meta property="og:url" content="https://ss91705-ai.github.io/cookie-dots/"><meta property="og:image" content="https://ss91705-ai.github.io/cookie-dots/og.jpg">
+<meta name="claude:search" content="泰國 S&P 小狗塗鴉鐵盒餅乾的團購下單頁。點鐵盒會有小狗跑出來散步，翻歷代包裝圖鑑，再選 7-11 門市下單。黃色為主、像素字風格。">
+<meta name="description" content="泰國 S&P 奶油小圓餅乾，小狗塗鴉鐵盒 NT$450。">
+<meta property="og:title" content="狗很潦草，但有點可愛｜小狗鐵盒餅乾團購"><meta property="og:description" content="泰國 S&P 奶油小圓餅乾，NT$450／盒"><meta property="og:type" content="website"><meta property="og:url" content="https://ss91705-ai.github.io/cookie-dots/"><meta property="og:image" content="https://ss91705-ai.github.io/cookie-dots/og.jpg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
@@ -44,12 +44,6 @@ h1,h2{font:400 clamp(33px,8.6vw,66px)/1.25 var(--px);text-wrap:balance}h2+p,h2+d
 <p id="hint" aria-live="polite">點一下鐵盒，叫狗出來</p>
 <div id="buy"><p>泰國 S&amp;P 小狗鐵盒餅乾，奶油口味<br><b data-p="box"></b> ／盒</p><a class="btn" href="#order" id="heroBtn">我要下單</a></div>
 </section>
-
-<style>
-#stock{background:var(--sky);overflow:hidden}#stock .w{padding-bottom:0}
-#dog{display:block;width:100%;margin-top:22px;image-rendering:pixelated;cursor:pointer}#grass{height:24px;background:var(--ink)}
-</style>
-<section id="stock"><div class="w"><h2 id="stockT">限量 30 盒</h2><p id="stockP">每賣掉一盒，狗就短一截。</p><canvas id="dog" role="img" aria-label="一隻像素長狗，身體的節數就是剩下的盒數"></canvas></div><div id="grass"></div></section>
 
 <style>
 #keep{background:var(--red);color:#fff}.shots{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:0 4px}.shots>*{width:100%;object-fit:cover}#vid{grid-column:1/-1;aspect-ratio:4/5}.shots img{aspect-ratio:3/4}
@@ -97,7 +91,7 @@ dialog{width:min(420px,calc(100% - 40px));margin:auto;padding:24px 20px;border:3
 footer{background:var(--yel);display:flex;justify-content:space-between;padding:22px var(--g);font-weight:700}
 </style>
 <section id="order"><div class="w" id="zh"><h2 id="orderTitle">帶一盒回家</h2>
-<dl><div><dt>價格</dt><dd><span class="p" data-p="box"></span> ／盒</dd></div><div><dt>數量</dt><dd id="pStock"></dd></div><div><dt>運送</dt><dd id="pShip"></dd></div><div><dt>到貨</dt><dd id="pLead"></dd></div><div><dt>收單</dt><dd id="pDead"></dd></div></dl>
+<dl><div><dt>價格</dt><dd><span class="p" data-p="box"></span> ／盒</dd></div><div><dt>運送</dt><dd id="pShip"></dd></div><div><dt>到貨</dt><dd id="pLead"></dd></div><div><dt>收單</dt><dd id="pDead"></dd></div></dl>
     <form id="form" novalidate>
       <p class="test" id="test1" hidden>預覽版：可以試填，訂單不會真的送出。</p>
       <div class="qrow"><img src="butter.webp" alt=""><div>小狗餅乾<small>奶油口味</small></div><div class="stepper"><button type="button" data-k="box" data-d="-1" aria-label="減少一盒">−</button><output id="q-box" aria-live="polite">1</output><button type="button" data-k="box" data-d="1" aria-label="增加一盒">+</button></div></div>
@@ -137,7 +131,7 @@ footer{background:var(--yel);display:flex;justify-content:space-between;padding:
       <button class="btn" id="submit" type="submit">送出訂單</button>
     </form>
 
-    <div id="sold" hidden><p><b><span id="soldN"></span> 盒都被領養了。</b></p><p>謝謝大家！補貨時間不一定，下次可能會是不同的鐵盒。想知道補貨消息，歡迎私訊 IG <a data-ig></a>。</p></div>
+    <div id="sold" hidden><p><b>小狗都被領養了。</b></p><p>謝謝大家！補貨時間不一定，下次可能會是不同的鐵盒。想知道補貨消息，歡迎私訊 IG <a data-ig></a>。</p></div>
     <p id="closed" hidden>這一團已經收單了，謝謝大家。有問題歡迎私訊 IG <a data-ig></a>。</p>
 
     <div id="done" hidden>
@@ -215,27 +209,8 @@ addEventListener('ordered',()=>{if(still)return;for(let i=0;i<14;i++){const c=ne
 const DEX=[['butter','Life is butter with you','奶油','#f8d24b'],['lemon','Squeeze me softly','奶油檸檬','#e6ec8a'],['milk2','Milky way to happiness','牛奶','#e9e0d2'],['milk','Milky way to happiness','牛奶','#a9d0f5'],['straw','Falling for strawberry','草莓','#f9c3cf'],['choco','Deep in choco love','巧克力','#d3b09a'],['cocoa','Cocoa nuts about you','可可','#b5e4b9'],['sprinkle','Born to sprinkle','彩糖','#dccaf2'],['holiday','Sprinkle of joy','聖誕彩糖','#9dc7a5']];
 $('dex').innerHTML=DEX.map(([f,name,t,c],i)=>`<li style="--c:${c}"><span class="no">No.${String(i+1).padStart(2,'0')}</span><img src="${f}.webp" alt="${t}口味的小狗鐵盒" loading="lazy"><h3>${name}</h3>${t}${i?'<small>歷代款</small>':'<span class="st px">這團販售款</span>'}</li>`).join('');
 
-/* 像素長狗：身體一節＝一盒 */
-const dog=$('dog'),cx=dog.getContext('2d');let goal=30,now=still?30:3,t=0,seen=false,hopN=0;
-addEventListener('stock',e=>{goal=e.detail;if(still)now=goal;draw()});
-function draw(){const W=dog.clientWidth||340,P=Math.max(3,Math.min(6,Math.floor(W/86))),U=Math.floor(W/P),H=37,seg=Math.max(1,Math.floor((U-26)/30)),L=Math.max(5,Math.round(now*seg)),x0=5,x1=x0+L,up=hopN>0?[0,2,4,5,5,4,2,0][hopN-1]:0,y=18-up,f=t>>1&1,wag=t&1;
- if(dog.width!==U||dog.height!==H){dog.width=U;dog.height=H;dog.style.height=U?W*H/U+'px':''}
- const g=new Map,p=(x,yy,w,h,c)=>{for(let a=0;a<w;a++)for(let b=0;b<h;b++)g.set((x+a)+','+(yy+b),c)};
- const w='#fff',s='#d5e2ee',r='#e8472b',k='#1f1a12',ly=y+7;
- p(x0-2,y-1,2,3,w);p(x0-3-(wag?1:0),y-5,2,5,w);
- const leg=(x,o,c)=>{const m=still?0:o;p(x,ly,3,8,c);p(x+(m?1:0),ly+7+(m&&!up?0:1)-1,4,2,c)};
- leg(x0+4,!f,s);leg(x1-3,f,s);
- p(x0,y,L,8,w);for(let i=1;i*seg<L;i+=2)p(x0+i*seg,y,Math.min(seg,L-i*seg),8,'#f8d24b');
- leg(x0,f,w);leg(x1-7>x0?x1-7:x0+3,!f,w);
- p(x1-2,y-3,5,10,w);p(x1-2,y+2,6,2,r);p(x1-1,y-9,10,9,w);p(x1+8,y-5,6,5,w);p(x1+13,y-6,2,3,k);p(x1-3,y-8+(wag?1:0),4,9,r);
- const bl=t%22<2&&!still;p(x1+5,y-6+(bl?1:0),2,bl?1:2,k);p(x1+9,y-1,4,1,'#8b7f6d');
- cx.clearRect(0,0,U,H);cx.fillStyle=k;for(const q of g.keys()){const[a,b]=q.split(',').map(Number);for(const[d,e]of[[1,0],[-1,0],[0,1],[0,-1]])if(!g.has((a+d)+','+(b+e)))cx.fillRect(a+d,b+e,1,1)}
- for(const[q,c]of g){const[a,b]=q.split(',').map(Number);cx.fillStyle=c;cx.fillRect(a,b,1,1)}}
-dog.onclick=()=>{hopN=8;seen=true};draw();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.target===dog)seen=e.isIntersecting;else if(e.isIntersecting&&!still)e.target.play().catch(()=>{});else e.target.pause()}),{threshold:.15});
-io.observe(dog);io.observe($('vid'));if(still)$('vid').controls=true;
-if(!still)setInterval(()=>{if(!seen||document.hidden)return;t++;if(hopN>0)hopN--;now+=(goal-now)*.16;if(Math.abs(goal-now)<.2)now=goal;draw()},110);
-const rz=new ResizeObserver(draw);rz.observe(dog.parentNode);
+const io=new IntersectionObserver(([e])=>{if(e.isIntersecting&&!still)e.target.play().catch(()=>{});else e.target.pause()},{threshold:.15});
+io.observe($('vid'));if(still)$('vid').controls=true;
 }</script>
 <script>
 // ===== 團購設定：要改價格、運費、截止日，改這裡就好 =====
@@ -264,7 +239,7 @@ const money = n => 'NT$' + n.toLocaleString('en-US');
 $$('[data-p]').forEach(e => e.textContent = money(S.price[e.dataset.p]));
 $('pShip').textContent = `7-11 門市取貨，每筆訂單 ${S.shipping} 元`;
 $('pLead').textContent = S.leadText;
-$('pDead').textContent = `售完為止`;
+$('pDead').textContent = '售完為止';
 $$('[data-ig]').forEach(a => { a.href = `https://www.instagram.com/${S.ig}/`; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '@' + S.ig; });
 $('dm').href = 'https://ig.me/m/' + S.ig;
 $('memo').textContent = S.bank.memo; $('bName').textContent = S.bank.name; $('bAcc').textContent = S.bank.account;
@@ -278,21 +253,14 @@ if (end) {
 }
 /* 庫存：left 是 null 代表還不知道剩幾個 */
 let left = null;
-function showStock(){
-  const n = left === null ? S.limit : left;
-  $('pStock').textContent = left === null || (left > 0 && isClosed()) ? `限量 ${S.limit} 盒` : left > 0 ? `限量 ${S.limit} 盒，剩 ${left} 盒` : `限量 ${S.limit} 盒，已售完`;
-  $('stockT').textContent = left === null || left === S.limit ? `限量 ${S.limit} 盒` : left > 0 ? `剩 ${left} 盒` : '賣完了';
-  $('stockP').textContent = left === 0 ? '狗已經短到不能再短了。' : '每賣掉一盒，狗就短一截。';
-  dispatchEvent(new CustomEvent('stock', {detail: n / S.limit * 30}));
-}
 function soldOut(){
   if (!$('done').hidden) return;
   $('barOrder').textContent = $('heroBtn').textContent = '已售完';
-  $('soldN').textContent = S.limit; $('form').hidden = true; $('closed').hidden = true; $('sold').hidden = false; $('orderTitle').textContent = '賣完了';
+  $('form').hidden = true; $('closed').hidden = true; $('sold').hidden = false; $('orderTitle').textContent = '賣完了';
 }
 function setLeft(n){
   if (!Number.isFinite(n)) return;
-  left = Math.max(0, n); showStock();
+  left = Math.max(0, n);
   if (left <= 0) soldOut();
   else if (qty.box > left) { qty.box = left; render(); } else render();
 }
@@ -303,7 +271,7 @@ async function loadStock(){
 const isClosed = () => end && Date.now() > end.getTime();
 function closeCheck(){
   if (!end || !$('done').hidden) return;
-  if (isClosed()) { if (!$('sold').hidden) return; $('form').hidden = true; $('closed').hidden = false; $('orderTitle').textContent = '已收單'; $('barOrder').textContent = $('heroBtn').textContent = '已收單'; showStock(); }
+  if (isClosed()) { if (!$('sold').hidden) return; $('form').hidden = true; $('closed').hidden = false; $('orderTitle').textContent = '已收單'; $('barOrder').textContent = $('heroBtn').textContent = '已收單'; }
   else setTimeout(closeCheck, 30000);
 }
 closeCheck();
@@ -321,9 +289,7 @@ function render(){
 }
 $$('.stepper button').forEach(b => b.onclick = () => { const k = b.dataset.k; qty[k] = Math.min(maxOf(k), Math.max(1, qty[k] + +b.dataset.d)); if (+b.dataset.d > 0) bark(b); $('msg').textContent = ''; render(); });
 render();
-function bark(b){ const s = document.createElement('span'); s.className = 'bark'; s.textContent = '汪！'; s.setAttribute('aria-hidden', 'true'); b.parentNode.append(s); s.animate([{transform:'translateY(6px) scale(.5)',opacity:0},{transform:'translateY(-14px) rotate(-10deg)',opacity:1,offset:.35},{transform:'translateY(-26px) rotate(6deg)',opacity:0}], 750).onfinish = () => s.remove(); }
-
-showStock(); loadStock();
+function bark(b){ const s = document.createElement('span'); s.className = 'bark'; s.textContent = '汪！'; s.setAttribute('aria-hidden', 'true'); b.parentNode.append(s); s.animate([{transform:'translateY(6px) scale(.5)',opacity:0},{transform:'translateY(-14px) rotate(-10deg)',opacity:1,offset:.35},{transform:'translateY(-26px) rotate(6deg)',opacity:0}], 750).onfinish = () => s.remove(); } loadStock();
 // 客人切回這個分頁時，重新抓一次剩餘數量
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('form').hidden && !$('submit').disabled) loadStock(); });
 
@@ -432,7 +398,7 @@ async function sendOrder(d){
     const res = await fetch(S.sheetUrl, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({campaign:S.campaign, order}), signal:stop.signal});
     const j = await res.json();
     if (!j.ok) { const er = new Error(j.error || 'failed'); er.left = j.left; throw er; }
-    if ('left' in j) { left = j.left; showStock(); }
+    if ('left' in j) { left = j.left; }
     if (j.orderId !== d.orderId) throw new Error('mismatch');
   } finally { clearTimeout(t); }
 }
