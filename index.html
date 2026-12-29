@@ -68,7 +68,7 @@ h1,h2{font:400 clamp(33px,8.6vw,66px)/1.25 var(--px);text-wrap:balance}h2+p,h2+d
 .st{font:18px var(--px);background:var(--red);color:#fff;padding:5px 12px;margin-top:14px}
 @media(min-width:800px){#dex{grid-template-columns:repeat(4,1fr)}#dex li:first-child{grid-column:span 2;grid-row:span 2}#dex li:first-child img{max-width:400px}}
 </style>
-<section id="shelf"><div class="w"><h2>歷代包裝圖鑑</h2><p>S&amp;P 每段時間會換不同的包裝。這團賣的是 No.01，其他是出過的款式，不一定會再販售。</p><ul id="dex" class="px"></ul></div></section>
+<section id="shelf"><div class="w"><h2>歷代包裝圖鑑</h2><p>這團先從 No.01 開始收集！S&amp;P 每段時間會換新包裝，之後有可愛的新款，我們也會不定期販售，一盒一盒慢慢收。</p><ul id="dex" class="px"></ul></div></section>
 
 <style>
 #taste{background:var(--yel)}#taste .w{display:grid;gap:26px}#taste img{width:calc(100% - 8px);margin:4px;aspect-ratio:4/3;object-fit:cover}.al{margin-top:12px;font-size:15px}
@@ -213,7 +213,7 @@ addEventListener('ordered',()=>{if(still)return;for(let i=0;i<14;i++){const c=ne
 
 /* 圖鑑（純展示）：圖檔、盒上的字、口味、底色；第一個是這團販售的款式 */
 const DEX=[['butter','Life is butter with you','奶油','#f8d24b'],['lemon','Squeeze me softly','奶油檸檬','#e6ec8a'],['milk2','Milky way to happiness','牛奶','#e9e0d2'],['milk','Milky way to happiness','牛奶','#a9d0f5'],['straw','Falling for strawberry','草莓','#f9c3cf'],['choco','Deep in choco love','巧克力','#d3b09a'],['cocoa','Cocoa nuts about you','可可','#b5e4b9'],['sprinkle','Born to sprinkle','彩糖','#dccaf2'],['holiday','Sprinkle of joy','聖誕彩糖','#9dc7a5']];
-$('dex').innerHTML=DEX.map(([f,name,t,c],i)=>`<li style="--c:${c}"><span class="no">No.${String(i+1).padStart(2,'0')}</span><img src="${f}.webp" alt="${t}口味的小狗鐵盒" loading="lazy"><h3>${name}</h3>${t}${i?'<small>這團沒有</small>':'<span class="st px">這團販售款</span>'}</li>`).join('');
+$('dex').innerHTML=DEX.map(([f,name,t,c],i)=>`<li style="--c:${c}"><span class="no">No.${String(i+1).padStart(2,'0')}</span><img src="${f}.webp" alt="${t}口味的小狗鐵盒" loading="lazy"><h3>${name}</h3>${t}${i?'<small>歷代款</small>':'<span class="st px">這團販售款</span>'}</li>`).join('');
 
 /* 像素長狗：身體一節＝一盒 */
 const dog=$('dog'),cx=dog.getContext('2d');let goal=30,now=still?30:3,t=0,seen=false,hopN=0;
