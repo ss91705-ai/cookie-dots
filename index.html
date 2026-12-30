@@ -2,9 +2,9 @@
 <html lang="zh-Hant-TW"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>小狗鐵盒餅乾團購</title>
-<meta name="claude:search" content="泰國 S&P 小狗塗鴉鐵盒餅乾的團購下單頁。點鐵盒會有小狗跑出來散步，還有一隻隨庫存變短的像素長狗，翻歷代包裝圖鑑，再選 7-11 門市下單。黃色為主、像素字風格。">
-<meta name="description" content="泰國 S&P 奶油小圓餅乾，小狗塗鴉鐵盒 NT$450。">
-<meta property="og:title" content="狗很潦草，但有點可愛｜小狗鐵盒餅乾團購"><meta property="og:description" content="泰國 S&P 奶油小圓餅乾，NT$450／盒"><meta property="og:type" content="website"><meta property="og:url" content="https://ss91705-ai.github.io/cookie-dots/"><meta property="og:image" content="https://ss91705-ai.github.io/cookie-dots/og.jpg">
+<meta name="claude:search" content="泰國 S&P 小狗塗鴉鐵盒餅乾的團購下單頁。有巧克力、草莓、牛奶三款，點鐵盒會有小狗跑出來散步，還有三隻隨庫存變短的像素長狗，翻歷代包裝圖鑑，再選 7-11 門市下單。黃色為主、像素字風格。">
+<meta name="description" content="泰國 S&P 小狗塗鴉鐵盒餅乾，巧克力、草莓、牛奶三款補貨，NT$450。">
+<meta property="og:title" content="狗很潦草，但有點可愛｜小狗鐵盒餅乾團購"><meta property="og:description" content="巧克力、草莓、牛奶三款補貨，NT$450／盒"><meta property="og:type" content="website"><meta property="og:url" content="https://ss91705-ai.github.io/cookie-dots/"><meta property="og:image" content="https://ss91705-ai.github.io/cookie-dots/og.jpg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
@@ -25,31 +25,31 @@ h1,h2{font:400 clamp(33px,8.6vw,66px)/1.25 var(--px);text-wrap:balance}h2+p,h2+d
 <style>
 #bar{position:fixed;z-index:9;inset:0 0 auto;display:flex;justify-content:space-between;padding:12px var(--g);pointer-events:none}#bar a{pointer-events:auto;display:flex;align-items:center;min-height:44px;padding:0 16px;background:#fff;text-decoration:none;font:18px var(--px)}
 #hero{background:var(--yel);overflow:hidden;display:grid;justify-items:center;padding:84px var(--g) 48px;text-align:center}
-#stage{--w:min(74vw,33svh,330px);position:relative;width:calc(100% + var(--g)*2);max-width:640px;height:calc(var(--w)*1.36);margin-top:14px}
-#box{position:absolute;left:50%;top:0;width:var(--w);transform:translateX(-50%);border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}#box img{width:100%}#box img+img{position:absolute;inset:0}.out #box img+img{opacity:0}
-#box::before{content:"";position:absolute;left:-1%;right:-1%;bottom:-3%;height:32%;border-radius:50%;background:#d6a92b}#box img{position:relative}#box img+img{position:absolute}
-.nod{animation:nod .5s}@keyframes nod{25%{transform:translateX(-50%) scale(1.05,.94)}55%{transform:translateX(-50%) scale(.98,1.03)}}
-#box:not(.nod){animation:hey 3.2s 1s infinite}.out #box:not(.nod){animation:none}@keyframes hey{0%,82%,100%{transform:translateX(-50%)}86%,94%{transform:translateX(-50%) rotate(-2deg)}90%{transform:translateX(-50%) rotate(2deg)}}
-.pup{position:absolute;left:0;top:0;width:calc(var(--w)*.46);padding:0;border:0;background:none;cursor:pointer;visibility:hidden;will-change:transform;-webkit-tap-highlight-color:transparent}.pup img{width:100%;transform-origin:50% 100%}
+#stage{--w:min(48vw,23svh,240px);position:relative;width:calc(100% + var(--g)*2);max-width:640px;height:calc(var(--w)*1.98);margin-top:14px}
+.tb{position:absolute;width:var(--w);left:calc(50% - var(--w)/2 + var(--w)*var(--x));top:calc(var(--w)*var(--y));border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.tb.front{z-index:2}
+.tb img{position:relative;width:100%}.tb img+img{position:absolute;inset:0}.tb.out img+img{opacity:0}.tb::before{content:"";position:absolute;left:-1%;right:-1%;bottom:-4%;height:32%;border-radius:50%;background:#d6a92b}
+.tb.nod{animation:nod .5s}@keyframes nod{25%{transform:scale(1.05,.94)}55%{transform:scale(.98,1.03)}}
+.tb:not(.nod):not(.out){animation:hey 4.2s var(--d) infinite}@keyframes hey{0%,84%,100%{transform:none}88%,94%{transform:rotate(-2.5deg)}91%{transform:rotate(2.5deg)}}
+.pup{position:absolute;left:0;top:0;width:calc(var(--w)*var(--pw));padding:0;border:0;background:none;cursor:pointer;visibility:hidden;will-change:transform;-webkit-tap-highlight-color:transparent}.pup img{width:100%;transform-origin:50% 100%}
 .say{position:absolute;z-index:5;font:22px/1.3 var(--px);background:#fff;padding:2px 10px;box-shadow:0 -3px 0 var(--ink),0 3px 0 var(--ink),-3px 0 0 var(--ink),3px 0 0 var(--ink);pointer-events:none;white-space:nowrap}
 #hint{font:18px var(--px);margin:16px 0 0}
 #buy{width:100%;max-width:400px;margin-top:14px}#buy p{margin-bottom:14px}#buy b{font:34px/1.3 var(--px)}
-@media(min-width:900px){#hero{grid-template-columns:1fr 1fr;align-items:center;justify-items:start;text-align:left;min-height:min(100svh,800px);padding:80px max(var(--g),calc(50vw - 540px)) 50px;align-content:center;column-gap:40px}#hero{grid-template-rows:1fr 1fr auto}#stage{--w:min(30vw,44svh,370px);width:100%;grid-column:2;grid-row:1/3}#hero h1{grid-area:1/1;align-self:end}#hint{grid-area:3/2;justify-self:center}#buy{grid-area:2/1;align-self:start;margin-top:24px}}
+@media(min-width:900px){#hero{grid-template-columns:1fr 1fr;align-items:center;justify-items:start;text-align:left;min-height:min(100svh,800px);padding:80px max(var(--g),calc(50vw - 540px)) 50px;align-content:center;column-gap:40px}#hero{grid-template-rows:1fr 1fr auto}#stage{--w:min(21vw,30svh,270px);width:100%;grid-column:2;grid-row:1/3}#hero h1{grid-area:1/1;align-self:end}#hint{grid-area:3/2;justify-self:center}#buy{grid-area:2/1;align-self:start;margin-top:24px}}
 </style>
 <nav id="bar"><a class="px" href="https://smooch.tw" target="_blank" rel="noopener">smooch</a><a class="px" href="#order" id="barOrder">下單</a></nav>
 <main>
 <section id="hero">
 <h1>狗很潦草，<br>但有點可愛</h1>
-<div id="stage"><button type="button" id="box" aria-label="叫狗出來" aria-pressed="false"><img src="empty.webp" alt=""><img src="butter.webp" alt="黃色圓形鐵盒，盒蓋畫著兩隻長長的捲毛狗，寫著 Life is butter with you"></button><button type="button" class="pup" aria-label="摸咖啡色的狗" tabindex="-1"><img src="dog1.webp" alt=""></button><button type="button" class="pup" aria-label="摸奶茶色的狗" tabindex="-1"><img src="dog2.webp" alt=""></button><button type="button" class="pup" aria-label="摸咖啡色的狗" tabindex="-1"><img src="dog1.webp" alt=""></button><button type="button" class="pup" aria-label="摸奶茶色的狗" tabindex="-1"><img src="dog2.webp" alt=""></button><button type="button" class="pup" aria-label="摸咖啡色的狗" tabindex="-1"><img src="dog1.webp" alt=""></button><button type="button" class="pup" aria-label="摸奶茶色的狗" tabindex="-1"><img src="dog2.webp" alt=""></button></div>
-<p id="hint" aria-live="polite">點一下鐵盒，叫狗出來</p>
-<div id="buy"><p>泰國 S&amp;P 小狗鐵盒餅乾，奶油口味<br><b data-p="box"></b> ／盒</p><a class="btn" href="#order" id="heroBtn">我要下單</a></div>
+<div id="stage"><button type="button" class="tb" data-g="1" style="--x:0.53;--y:0;--d:2.2s" aria-label="叫草莓的狗出來" aria-pressed="false"><img src="e-straw.webp" alt=""><img src="straw.webp" alt="草莓口味的小狗鐵盒"></button><button type="button" class="tb" data-g="2" style="--x:-0.53;--y:0;--d:3.4s" aria-label="叫牛奶的狗出來" aria-pressed="false"><img src="e-milk2.webp" alt=""><img src="milk2.webp" alt="牛奶口味的小狗鐵盒"></button><button type="button" class="tb front" data-g="0" style="--x:0;--y:0.52;--d:1s" aria-label="叫巧克力的狗出來" aria-pressed="false"><img src="e-choco.webp" alt=""><img src="choco.webp" alt="巧克力口味的小狗鐵盒"></button><button type="button" class="pup" style="--pw:0.6" aria-label="摸滑板狗" tabindex="-1"><img src="d-choco1.webp" alt=""></button><button type="button" class="pup" style="--pw:0.6" aria-label="摸斑點滑板狗" tabindex="-1"><img src="d-choco2.webp" alt=""></button><button type="button" class="pup" style="--pw:0.44" aria-label="摸粉紅項圈狗" tabindex="-1"><img src="d-straw1.webp" alt=""></button><button type="button" class="pup" style="--pw:0.52" aria-label="摸墨鏡狗" tabindex="-1"><img src="d-straw2.webp" alt=""></button><button type="button" class="pup" style="--pw:0.72" aria-label="摸趴著的斑點狗" tabindex="-1"><img src="d-milk1.webp" alt=""></button><button type="button" class="pup" style="--pw:0.42" aria-label="摸坐著的斑點狗" tabindex="-1"><img src="d-milk2.webp" alt=""></button></div>
+<p id="hint" aria-live="polite">點鐵盒，叫狗出來</p>
+<div id="buy"><p>泰國 S&amp;P 小狗鐵盒餅乾<br>巧克力、草莓、牛奶三款補貨！<br><b data-p="box"></b> ／盒</p><a class="btn" href="#order" id="heroBtn">我要下單</a></div>
 </section>
 
 <style>
-#stock{background:var(--sky);overflow:hidden}#stock .w{padding-bottom:0}
-#left{font:26px/1.3 var(--px);margin-top:14px}#dog{display:block;width:100%;margin-top:22px;image-rendering:pixelated;cursor:pointer}#grass{height:24px;background:var(--ink)}
+#stock{background:var(--sky);overflow:hidden}.ld{margin-top:26px}.ld p{display:flex;gap:14px;font:22px/1.3 var(--px)}.ld canvas{display:block;width:100%;margin-top:-18px;image-rendering:pixelated;cursor:pointer}.ld i{display:block;height:8px;background:var(--ink);margin:0 calc(var(--g)*-1)}
+@media(min-width:900px){.ld canvas{margin-top:-60px}.ld i{margin:0}}
 </style>
-<section id="stock"><div class="w"><h2 id="stockT">賣掉一盒，狗短一截</h2><p id="stockP">每一截都不一樣長。</p><p id="left" hidden></p><canvas id="dog" role="img" aria-label="一隻像素長狗，賣得越多身體越短"></canvas></div><div id="grass"></div></section>
+<section id="stock"><div class="w"><h2 id="stockT">賣越多，狗越短</h2><p id="stockP">三隻長狗，就是三款的庫存。</p><div id="lds"></div></div></section>
 
 <style>
 #keep{background:var(--red);color:#fff}.shots{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:0 4px}.shots>*{width:100%;object-fit:cover}#vid{grid-column:1/-1;aspect-ratio:4/5}.shots img{aspect-ratio:3/4}
@@ -59,27 +59,27 @@ h1,h2{font:400 clamp(33px,8.6vw,66px)/1.25 var(--px);text-wrap:balance}h2+p,h2+d
 <section id="keep"><div class="w"><div><h2>主角是這個鐵盒</h2><p>小狗和字都有立體壓紋。餅乾吃完，拿來收小條保養品、髮圈、鑰匙都剛好。</p>
 <div class="dim"><span>直徑<b>14 cm</b></span><span>高<b>5.2 cm</b></span></div></div>
 <div><div class="shots"><video class="px" id="vid" src="tin.mp4" poster="tin.jpg" muted loop playsinline preload="none" aria-label="手拿鐵盒轉動，看盒蓋和盒身的圖案"></video><img class="px" src="tower.jpg" loading="lazy" alt="五個檸檬黃的小狗鐵盒疊在窗邊的玻璃桌上"><img class="px" src="use.jpg" loading="lazy" alt="床頭櫃上的小狗鐵盒，裡面放著小條保養品"></div>
-<p class="cap">照片和影片是我們之前買的斑點狗款，這次寄出的是黃色捲毛狗「Life is butter with you」。</p></div></div></section>
+<p class="cap">照片和影片是我們之前買的斑點狗款，這次賣的是巧克力、草莓、牛奶三款，尺寸一樣。</p></div></div></section>
 
 <style>
 #shelf{background:var(--lil)}#dex{list-style:none;margin:30px 4px 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--ink)}
 #dex li{position:relative;background:var(--c);display:grid;justify-items:center;align-content:center;padding:36px 10px 16px;text-align:center;font-size:14px;line-height:1.5}#dex img{width:100%;max-width:210px;aspect-ratio:1.04;object-fit:contain}
 #dex .no{position:absolute;left:10px;top:7px;font:16px var(--px)}#dex small{font-size:13px;opacity:.72}#dex h3{font:400 17px/1.35 var(--px);margin-top:10px}#dex li:first-child{grid-column:1/-1;font-size:16px}#dex li:first-child img{max-width:290px}#dex li:first-child h3{font-size:24px}
-.st{font:18px var(--px);background:var(--red);color:#fff;padding:5px 12px;margin-top:14px}
+.off{filter:saturate(.35);opacity:.6}.st{font:18px var(--px);background:var(--red);color:#fff;padding:5px 12px;margin-top:14px}
 @media(min-width:800px){#dex{grid-template-columns:repeat(4,1fr)}#dex li:first-child{grid-column:span 2;grid-row:span 2}#dex li:first-child img{max-width:400px}}
 </style>
-<section id="shelf"><div class="w"><h2>歷代包裝圖鑑</h2><p>這團先從 No.01 開始收集！S&amp;P 每段時間會換新包裝，之後有可愛的新款，我們也會不定期販售，一盒一盒慢慢收。</p><ul id="dex" class="px"></ul></div></section>
+<section id="shelf"><div class="w"><h2>歷代包裝圖鑑</h2><p>這次補到 No.03、No.05、No.06，喜歡哪隻就先收哪隻！S&amp;P 每段時間會換新包裝，之後有可愛的新款，我們也會不定期販售。</p><ul id="dex" class="px"></ul></div></section>
 
 <style>
 #taste{background:var(--yel)}#taste .w{display:grid;gap:26px}#taste img{width:calc(100% - 8px);margin:4px;aspect-ratio:4/3;object-fit:cover}.al{margin-top:12px;font-size:15px}
 @media(min-width:800px){#taste .w{grid-template-columns:1fr 1fr;align-items:center;gap:56px}}
 </style>
-<section id="taste"><div class="w"><div><h2>裡面是<span style="display:inline-block">奶油小圓餅乾</span></h2><p>有點像喜餅裡的那種，一口一顆。很好吃，而且不膩。</p><p class="al">淨重 72 g。成分和有效期限以包裝標示為準。</p></div><figure><img class="px" src="inside.jpg" loading="lazy" alt="打開的黃色鐵盒，裡面裝滿小圓餅乾"><figcaption class="cap">示意照，拍的是之前買的款式。</figcaption></figure></div></section>
+<section id="taste"><div class="w"><div><h2>裡面是<span style="display:inline-block">一口小圓餅乾</span></h2><p>巧克力、草莓、牛奶三種口味，一盒一種。有點像喜餅裡的那種小餅乾，一口一顆。</p><p class="al">淨重 72 g。成分和有效期限以包裝標示為準。</p></div><figure><img class="px" src="inside.jpg" loading="lazy" alt="打開的黃色鐵盒，裡面裝滿小圓餅乾"><figcaption class="cap">示意照，拍的是之前買的口味，顏色會不一樣。</figcaption></figure></div></section>
 
 <style>
 #order .w{max-width:640px}#zh{--line:#b9b2a4;--soft:#645c4e;--bad:#b3261e}
 #zh dl{margin:26px 0 56px}dl>div{display:grid;grid-template-columns:5.5em 1fr;gap:8px;border-top:2px solid var(--ink);padding:11px 0}dt{font-weight:700}dl .p{font:30px/1.2 var(--px)}
-.qrow{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;margin-top:22px;background:var(--yel);border:3px solid var(--ink);padding:12px 14px}.qrow img{width:76px;flex:none}.qrow>div:nth-child(2){flex:1}.qrow small{display:block;font-weight:500;font-size:14px}
+.qrow{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;margin-top:12px;background:var(--c);border:3px solid var(--ink);padding:12px 14px}.qrow img{width:76px;flex:none}.qrow>div:nth-child(2){flex:1}.qrow.no{background:#eee9df!important;color:#7a7265;border-color:#a79f90}.qrow.no img{filter:grayscale(.8);opacity:.6}.qrow small{display:block;font-weight:500;font-size:14px}
 .stepper{display:flex;align-items:center;flex:none;position:relative}.stepper button{width:44px;height:44px;border:3px solid var(--ink);background:#fff;color:inherit;font:700 22px/1 var(--px);cursor:pointer;padding:0}.stepper button:disabled{opacity:.35;cursor:default}.stepper output{width:38px;text-align:center;font:24px var(--px)}
 .bark{position:absolute;right:0;top:-14px;pointer-events:none;font:20px var(--px);color:var(--red)}
 .fields{display:grid;gap:22px;margin-top:28px}.field label,.ttl{display:block;font-weight:700}.hint{display:block;font-weight:400;font-size:14px;color:var(--soft);line-height:1.5}
@@ -97,10 +97,10 @@ dialog{width:min(420px,calc(100% - 40px));margin:auto;padding:24px 20px;border:3
 footer{background:var(--yel);display:flex;justify-content:space-between;padding:22px var(--g);font-weight:700}
 </style>
 <section id="order"><div class="w" id="zh"><h2 id="orderTitle">帶一盒回家</h2>
-<dl><div><dt>價格</dt><dd><span class="p" data-p="box"></span> ／盒</dd></div><div id="rowStock" hidden><dt>庫存</dt><dd id="pStock"></dd></div><div><dt>運送</dt><dd id="pShip"></dd></div><div><dt>到貨</dt><dd id="pLead"></dd></div><div><dt>收單</dt><dd id="pDead"></dd></div></dl>
+<dl><div><dt>價格</dt><dd><span class="p" data-p="box"></span> ／盒</dd></div><div><dt>運送</dt><dd id="pShip"></dd></div><div><dt>到貨</dt><dd id="pLead"></dd></div><div><dt>收單</dt><dd id="pDead"></dd></div></dl>
     <form id="form" novalidate>
       <p class="test" id="test1" hidden>預覽版：可以試填，訂單不會真的送出。</p>
-      <div class="qrow"><img src="butter.webp" alt=""><div>小狗餅乾<small>奶油口味</small></div><div class="stepper"><button type="button" data-k="box" data-d="-1" aria-label="減少一盒">−</button><output id="q-box" aria-live="polite">1</output><button type="button" data-k="box" data-d="1" aria-label="增加一盒">+</button></div></div>
+      <div id="qrows"></div>
       <div class="fields">
         <div class="field" id="f-name"><label for="name">收件人姓名<span class="hint">請填真實姓名，取貨需核對</span></label><input type="text" id="name" autocomplete="name"><p class="err">請填寫收件人姓名</p></div>
         <div class="field" id="f-phone"><label for="phone">手機號碼</label><input type="tel" id="phone" inputmode="numeric" autocomplete="tel" placeholder="09xxxxxxxx"><p class="err">請填寫 09 開頭的 10 碼手機號碼</p></div>
@@ -173,86 +173,93 @@ footer{background:var(--yel);display:flex;justify-content:space-between;padding:
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches,rnd=(a,b)=>a+Math.random()*(b-a);
 
 /* 盒蓋上的狗跳出來散步：點鐵盒出來／回去，點狗會叫 */
-const stage=$('stage'),box=$('box'),HINT=['點一下鐵盒，叫狗出來','跑出 2 隻，再點一下','又來 2 隻，再點一下','6 隻全跑光了，摸摸看'];
-// 6 隻分 3 組（每組咖啡＋奶茶），off＝站位前後
-// lx、ly、lw、sy：狗在盒蓋上的位置和大小（以鐵盒圖為準）；face：圖片本身朝左 -1、朝右 1
-const pups=[...stage.querySelectorAll('.pup')].map((el,n)=>[el,n,n%2]).map(([el,n,i])=>({el,n,grp:n>>1,off:[.13,0,.22,.06,.3,.17][n],sp:[.12,.16,.15,.11,.1,.14][n],home:[.27,.74,.6,.36,.45,.86][n],im:el.firstChild,i,mode:'in',t:0,x:0,y:0,dir:i?1:-1,face:i?1:-1,wait:0,hop:0,lx:[.474,.51][i],ly:[.183,.565][i],lw:[.491,.466][i],sy:[.785,.8][i],ratio:[728/1171,779/1283][i]}));
-let shown=0,going=false,vis=true,last=0,raf=0,tap=false;
-const geo=()=>{const W=stage.clientWidth,H=stage.clientHeight,w=box.clientWidth,h=box.clientHeight;return{W,H,w,h,bx:(W-w)/2}};
-const lidAt=(p,g)=>({x:g.bx+p.lx*g.w,y:p.ly*g.h,k:p.lw/.46,sy:p.sy});
-const gndY=(p,g)=>g.H-g.w*.46*p.ratio*.5-g.w*p.off;
-function put(p,x,y,k,sy,rot,flip){const w=p.el.offsetWidth,h=w*p.ratio;p.el.style.transform=`translate(${x-w/2}px,${y-h/2}px) scale(${k},${k*sy})`;p.im.style.transform=`scaleX(${flip}) rotate(${rot}deg)`}
-function bark(p){const s=document.createElement('span');s.className='say';s.textContent=p.i?'汪！':'嗷嗚！';stage.append(s);const w=p.el.offsetWidth;s.style.left=Math.max(6,Math.min(stage.clientWidth-70,p.x-20))+'px';s.style.top=p.y-w*p.ratio*.5-w*.3-40+'px';s.animate([{transform:'translateY(12px)',opacity:0},{transform:'none',opacity:1,offset:.2},{transform:'translateY(-6px)',opacity:1,offset:.75},{transform:'translateY(-14px)',opacity:0}],{duration:900}).onfinish=()=>s.remove()}
+const stage=$('stage'),TB=[0,1,2].map(k=>stage.querySelector(`[data-g="${k}"]`)),HINT=['點鐵盒，叫狗出來','跑出 2 隻，還有兩盒','跑出 4 隻，還有一盒','6 隻全跑光了，摸摸看'];
+// 每個鐵盒 2 隻：lx、ly、lw＝狗在盒蓋上的位置和寬度；pw＝走路時的寬度；face＝圖片朝左 -1、朝右 1；skate＝滑滑板
+const PUP=[{lx:.384,ly:.227,lw:.381,asp:.819,face:-1,skate:1,sp:.42,off:.02,home:.16},{lx:.711,ly:.425,lw:.395,asp:.752,face:-1,skate:1,sp:.34,off:.24,home:.84},{lx:.322,ly:.31,lw:.386,asp:.893,face:1,sp:.13,off:.12,home:.5},{lx:.6,ly:.517,lw:.39,asp:.535,face:1,sp:.1,off:0,home:.72},{lx:.585,ly:.168,lw:.453,asp:.53,face:-1,sp:.17,off:.2,home:.34},{lx:.262,ly:.351,lw:.26,asp:1.228,face:1,sp:.11,off:.06,home:.6}];
+const pups=[...stage.querySelectorAll('.pup')].map((el,n)=>({...PUP[n],el,n,i:n%2,grp:n>>1,im:el.firstChild,pw:+el.style.getPropertyValue('--pw'),mode:'in',t:0,x:0,y:0,dir:PUP[n].face,wait:0,hop:0}));
+const open=[false,false,false];let vis=true,last=0,raf=0,tap=false;
+const geo=()=>({W:stage.clientWidth,H:stage.clientHeight,w:TB[0].offsetWidth,h:TB[0].offsetHeight});
+const lidAt=(p,g)=>({x:TB[p.grp].offsetLeft+p.lx*g.w,y:TB[p.grp].offsetTop+p.ly*g.h,k:p.lw/p.pw});
+const gndY=(p,g)=>g.H-g.w*p.pw*p.asp*.5-g.w*p.off;
+function put(p,x,y,k,sy,rot,flip){const w=p.el.offsetWidth,h=w*p.asp;p.el.style.transform=`translate(${x-w/2}px,${y-h/2}px) scale(${k},${k*sy})`;p.im.style.transform=`scaleX(${flip}) rotate(${rot}deg)`}
+function bark(p){const s=document.createElement('span');s.className='say';s.textContent=['咻——','讓開！','哼。','汪！','嗷嗚！','嗯？'][p.n];stage.append(s);const w=p.el.offsetWidth;s.style.left=Math.max(6,Math.min(stage.clientWidth-90,p.x-24))+'px';s.style.top=p.y-w*p.asp*.5-w*.3-40+'px';s.animate([{transform:'translateY(12px)',opacity:0},{transform:'none',opacity:1,offset:.2},{transform:'translateY(-6px)',opacity:1,offset:.75},{transform:'translateY(-14px)',opacity:0}],{duration:900}).onfinish=()=>s.remove()}
 function run(){cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(tick)}
-function toggle(){if(going)return;box.classList.add('nod');setTimeout(()=>box.classList.remove('nod'),500);const g=geo();
- const go=(p,m,d)=>{p.mode=m;p.t=still?1:-d;p.hop=0;p.el.style.visibility='visible';p.el.tabIndex=m==='jump'?0:-1};
- if(shown<3){pups.filter(p=>p.grp===shown).forEach(p=>{p.tx=g.W*p.home;p.dir=p.face;p.el.style.zIndex=20;go(p,'jump',p.i*.22)});shown++;
-  if(shown===3)stage.classList.add('out'); // 最後一組出來，盒蓋上的狗才消失
-  $('hint').textContent=HINT[shown]}
- else{going=true;shown=0;pups.forEach(p=>{p.fx=p.x;p.fy=p.y;p.el.style.zIndex=20;go(p,'back',p.n*.12)});$('hint').textContent='回去了，乖'}
- box.setAttribute('aria-pressed',shown===3);box.setAttribute('aria-label',shown===3?'叫狗回家':'叫狗出來');run()}
-function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;const g=geo(),st=Math.floor(now/110);let busy=shown>0;
+function toggle(k){const mine=pups.filter(p=>p.grp===k),b=TB[k],g=geo();if(mine.some(p=>p.mode==='jump'||p.mode==='back'))return;
+ b.classList.add('nod');setTimeout(()=>b.classList.remove('nod'),500);open[k]=!open[k];
+ mine.forEach(p=>{p.t=still?1:-p.i*.22;p.hop=0;p.el.style.visibility='visible';p.el.style.zIndex=20;p.el.tabIndex=open[k]?0:-1;
+  if(open[k]){p.tx=g.W*p.home;p.dir=p.face;p.mode='jump'}else{p.fx=p.x;p.fy=p.y;p.mode='back'}});
+ if(open[k])b.classList.add('out');
+ b.setAttribute('aria-pressed',open[k]);$('hint').textContent=open[k]?HINT[open.filter(Boolean).length]:'回去了，乖';run()}
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;const g=geo(),st=Math.floor(now/110);
  for(const p of pups){const L=lidAt(p,g),gy=gndY(p,g);
-  if(p.mode==='jump'||p.mode==='back'){p.t+=dt/.75;busy=true;const q=Math.max(0,Math.min(1,p.t)),e=q*q*(3-2*q),a=p.mode==='jump'?e:1-e,X=p.mode==='jump'?p.tx:p.fx,Y=p.mode==='jump'?gy:p.fy,arc=Math.sin(q*Math.PI)*g.h*.42;
-   p.x=L.x+(X-L.x)*a;p.y=L.y+(Y-L.y)*a-arc;const f=p.mode==='back'&&q>.5?1:p.dir*p.face;put(p,p.x,p.y,L.k+(1-L.k)*a,L.sy+(1-L.sy)*a,Math.sin(q*Math.PI)*-12*p.dir,f);
-   if(p.t>=1){if(p.mode==='jump'){p.mode='walk';p.wait=.5;p.el.style.zIndex=9-Math.round(p.off*20);bark(p)}else{p.mode='in';p.dir=p.face;p.el.style.visibility='hidden'}}}
+  if(p.mode==='jump'||p.mode==='back'){p.t+=dt/.75;const q=Math.max(0,Math.min(1,p.t)),e=q*q*(3-2*q),a=p.mode==='jump'?e:1-e,X=p.mode==='jump'?p.tx:p.fx,Y=p.mode==='jump'?gy:p.fy,arc=Math.sin(q*Math.PI)*g.h*.45;
+   p.x=L.x+(X-L.x)*a;p.y=L.y+(Y-L.y)*a-arc;const f=p.mode==='back'&&q>.5?1:p.dir*p.face;put(p,p.x,p.y,L.k+(1-L.k)*a,1,Math.sin(q*Math.PI)*-12*p.dir,f);
+   if(p.t>=1){if(p.mode==='jump'){p.mode='walk';p.wait=.5;p.el.style.zIndex=12-Math.round(p.off*24);bark(p)}else{p.mode='in';p.dir=p.face;p.el.style.visibility='hidden';if(pups.every(o=>o.grp!==p.grp||o.mode==='in'))TB[p.grp].classList.remove('out')}}}
   else if(p.mode==='walk'){let hy=0,rot=0,sq=1;const half=p.el.offsetWidth/2;
-   if(p.hop>0){p.hop=Math.max(0,p.hop-dt/.5);hy=Math.sin(p.hop*Math.PI)*g.w*.16}
-   else if(p.wait>0){p.wait-=dt;sq=st%8<4?1:.975}
-   else if(!still){p.x+=p.dir*dt*g.w*p.sp;rot=(st+p.n)%4<2?2.6:-2.6;hy=(st+p.n)%2?g.w*.012:0;if(p.x<half*.8&&p.dir<0||p.x>g.W-half*.8&&p.dir>0){p.dir*=-1;p.wait=.7}else if(Math.random()<dt*.18){p.wait=rnd(.6,1.8);if(Math.random()<.4)p.dir*=-1}}
+   if(p.hop>0){p.hop=Math.max(0,p.hop-dt/.5);hy=Math.sin(p.hop*Math.PI)*g.w*.2;if(p.skate)rot=Math.sin(p.hop*Math.PI)*-18}
+   else if(p.wait>0){p.wait-=dt;sq=p.skate?1:st%8<4?1:.975}
+   else if(!still){p.x+=p.dir*dt*g.w*p.sp;if(p.skate)rot=st%6<3?1.2:-1.2;else{rot=(st+p.n)%4<2?2.6:-2.6;hy=(st+p.n)%2?g.w*.015:0}
+    if(p.x<half*.85&&p.dir<0||p.x>g.W-half*.85&&p.dir>0){p.dir*=-1;p.wait=p.skate?.15:.7}else if(Math.random()<dt*(p.skate?.08:.18)){p.wait=rnd(.6,1.8);if(Math.random()<.4)p.dir*=-1}}
    p.y=gy;put(p,p.x,p.y-hy,1,sq,rot,p.dir*p.face)}}
- if(going&&pups.every(p=>p.mode==='in')){going=false;stage.classList.remove('out');setTimeout(()=>{if(!shown)$('hint').textContent=HINT[0]},1600);return}
- if(busy&&vis&&!(still&&pups.every(p=>(p.mode==='walk'||p.mode==='in')&&!p.hop)))raf=requestAnimationFrame(tick)}
-box.onclick=()=>{tap=true;toggle()};
+ if(vis&&pups.some(p=>p.mode!=='in')&&!(still&&pups.every(p=>(p.mode==='walk'||p.mode==='in')&&!p.hop)))raf=requestAnimationFrame(tick)}
+TB.forEach((b,k)=>b.onclick=()=>{tap=true;toggle(k);clearTimeout(toggle.t);toggle.t=setTimeout(()=>{if(!open.some(Boolean))$('hint').textContent=HINT[0]},2600)});
 pups.forEach(p=>p.el.onclick=()=>{if(p.mode!=='walk')return;p.hop=1;p.wait=.6;bark(p);if(still)run()});
 const vio=new IntersectionObserver(([e])=>{const was=vis;vis=e.isIntersecting;if(vis&&!was&&pups.some(p=>p.mode!=='in'))run()});vio.observe(stage);
-if(!still)setTimeout(()=>{if(!tap&&!shown)toggle()},2600); // 沒點的話，第一組自己跑出來
+if(!still)setTimeout(()=>{if(!tap)toggle(0)},2600); // 沒點的話，巧克力的滑板狗自己跑出來
 
 /* 訂單完成：鐵盒從天而降 */
-addEventListener('ordered',()=>{if(still)return;for(let i=0;i<14;i++){const c=new Image;c.src='butter.webp';c.alt='';c.style.cssText=`position:fixed;z-index:20;pointer-events:none;top:-110px;left:${rnd(0,86)}vw;width:${rnd(48,96)}px`;document.body.append(c);const r=rnd(-200,200);c.animate([{transform:'none'},{transform:`translateY(calc(100vh + 240px)) rotate(${r}deg)`}],{duration:rnd(1300,2200),delay:rnd(0,700),easing:'cubic-bezier(.4,0,.8,.7)',fill:'both'}).onfinish=()=>c.remove()}});
+addEventListener('ordered',()=>{if(still)return;for(let i=0;i<14;i++){const c=new Image;c.src=['choco','straw','milk2'][i%3]+'.webp';c.alt='';c.style.cssText=`position:fixed;z-index:20;pointer-events:none;top:-110px;left:${rnd(0,86)}vw;width:${rnd(48,96)}px`;document.body.append(c);const r=rnd(-200,200);c.animate([{transform:'none'},{transform:`translateY(calc(100vh + 240px)) rotate(${r}deg)`}],{duration:rnd(1300,2200),delay:rnd(0,700),easing:'cubic-bezier(.4,0,.8,.7)',fill:'both'}).onfinish=()=>c.remove()}});
 
-/* 圖鑑（純展示）：圖檔、盒上的字、口味、底色；第一個是這團販售的款式 */
-const DEX=[['butter','Life is butter with you','奶油','#f8d24b'],['lemon','Squeeze me softly','奶油檸檬','#e6ec8a'],['milk2','Milky way to happiness','牛奶','#e9e0d2'],['milk','Milky way to happiness','牛奶','#a9d0f5'],['straw','Falling for strawberry','草莓','#f9c3cf'],['choco','Deep in choco love','巧克力','#d3b09a'],['cocoa','Cocoa nuts about you','可可','#b5e4b9'],['sprinkle','Born to sprinkle','彩糖','#dccaf2'],['holiday','Sprinkle of joy','聖誕彩糖','#9dc7a5']];
-$('dex').innerHTML=DEX.map(([f,name,t,c],i)=>`<li style="--c:${c}"><span class="no">No.${String(i+1).padStart(2,'0')}</span><img src="${f}.webp" alt="${t}口味的小狗鐵盒" loading="lazy"><h3>${name}</h3>${t}${i?'<small>歷代款</small>':'<span class="st px">這團販售款</span>'}</li>`).join('');
+/* 圖鑑（純展示）：編號、圖檔、盒上的字、口味、底色、狀態（1＝這團販售、2＝剛賣完、0＝歷代款） */
+const DEX=[['06','choco','Deep in choco love','巧克力','#d3b09a',1],['05','straw','Falling for strawberry','草莓','#f9c3cf',1],['03','milk2','Milky way to happiness','牛奶','#e9e0d2',1],['01','butter','Life is butter with you','奶油','#f8d24b',2],['02','lemon','Squeeze me softly','奶油檸檬','#e6ec8a',0],['04','milk','Milky way to happiness','牛奶','#a9d0f5',0],['07','cocoa','Cocoa nuts about you','可可','#b5e4b9',0],['08','sprinkle','Born to sprinkle','彩糖','#dccaf2',0],['09','holiday','Sprinkle of joy','聖誕彩糖','#9dc7a5',0]];
+$('dex').innerHTML=DEX.map(([no,f,name,t,c,on])=>`<li style="--c:${c}"><span class="no">No.${no}</span><img src="${f}.webp" alt="${t}口味的小狗鐵盒" loading="lazy"><h3>${name}</h3>${t}${on===1?'<span class="st px">這團販售款</span>':`<small>${on===2?'已售完':'歷代款'}</small>`}</li>`).join('');
 
-/* 像素長狗：身體一節＝一盒，每節長短不一（SEG 是各節的長度比例） */
+/* 像素長狗：一款一隻，身體長度＝剩餘庫存（SEG 是花紋的長度比例） */
 const SEG=[2,1,3,1,2,2,1,3,2,1,1,3,2,1,2,3,1,1,2,3,1,2,1,3,2,1,2,1,3,2],CUM=SEG.reduce((a,v)=>(a.push(a.at(-1)+v),a),[0]);
-const dog=$('dog'),cx=dog.getContext('2d');let goal=30,now=still?30:3,t=0,seen=false,hopN=0;
-addEventListener('stock',e=>{goal=e.detail;if(still)now=goal;draw()});
-function draw(){const W=dog.clientWidth||340,P=Math.max(3,Math.min(6,Math.floor(W/86))),U=Math.floor(W/P),H=37,sc=(U-26)/CUM[30],cut=i=>Math.round(CUM[i]*sc),lo=Math.min(29,Math.floor(now)),L=Math.max(5,Math.round((CUM[lo]+(now-lo)*SEG[lo])*sc)),x0=5,x1=x0+L,up=hopN>0?[0,2,4,5,5,4,2,0][hopN-1]:0,y=18-up,f=t>>1&1,wag=t&1;
+// 身體、花紋、耳朵、後腳
+const LD=[['choco','巧克力','#c79a72','#6b4636','#3b2620','#a57c58'],['straw','草莓','#fff','#f59bb2','#e8472b','#f3cdd6'],['milk','牛奶','#fff','#e8d9bf','#1f1a12','#dcd6ca']].map(([k,name,w,c,r,s],n)=>{
+ const d=document.createElement('div');d.className='ld';d.innerHTML=`<p><span>${name}</span><span id="left-${k}"></span></p><canvas role="img" aria-label="${name}色的像素長狗，賣得越多身體越短"></canvas><i></i>`;$('lds').append(d);
+ const o={k,w,c,r,s,el:d.querySelector('canvas'),goal:30,now:still?30:3,t:n*7,seen:false,hop:0};o.el.onclick=()=>{o.hop=8;o.seen=true};return o});
+addEventListener('stock',e=>LD.forEach(o=>{o.goal=e.detail[o.k];if(still)o.now=o.goal;draw(o)}));
+function draw(o){const dog=o.el,cx=dog.getContext('2d'),{w,c,r,s,t,now}=o,W=dog.clientWidth||340,P=Math.max(3,Math.min(6,Math.floor(W/86))),U=Math.floor(W/P),H=35,sc=(U-26)/CUM[30],cut=i=>Math.round(CUM[i]*sc),lo=Math.min(29,Math.floor(now)),L=Math.max(5,Math.round((CUM[lo]+(now-lo)*SEG[lo])*sc)),x0=5,x1=x0+L,up=o.hop>0?[0,2,4,5,5,4,2,0][o.hop-1]:0,y=18-up,f=t>>1&1,wag=t&1;
  if(dog.width!==U||dog.height!==H){dog.width=U;dog.height=H;dog.style.height=U?W*H/U+'px':''}
- const g=new Map,p=(x,yy,w,h,c)=>{for(let a=0;a<w;a++)for(let b=0;b<h;b++)g.set((x+a)+','+(yy+b),c)};
- const w='#fff',s='#d5e2ee',r='#e8472b',k='#1f1a12',ly=y+7;
+ const g=new Map,p=(x,yy,ww,h,q)=>{for(let a=0;a<ww;a++)for(let b=0;b<h;b++)g.set((x+a)+','+(yy+b),q)};
+ const k='#1f1a12',ly=y+7;
  p(x0-2,y-1,2,3,w);p(x0-3-(wag?1:0),y-5,2,5,w);
- const leg=(x,o,c)=>{const m=still?0:o;p(x,ly,3,8,c);p(x+(m?1:0),ly+7+(m&&!up?0:1)-1,4,2,c)};
+ const leg=(x,m,q)=>{if(still)m=0;p(x,ly,3,8,q);p(x+(m?1:0),ly+7+(m&&!up?0:1)-1,4,2,q)};
  leg(x0+4,!f,s);leg(x1-3,f,s);
- p(x0,y,L,8,w);for(let i=1;i<30&&cut(i)<L;i+=2)p(x0+cut(i),y,Math.min(cut(i+1),L)-cut(i),8,'#f8d24b');
+ p(x0,y,L,8,w);for(let i=1;i<30&&cut(i)<L;i+=2)p(x0+cut(i),y,Math.min(cut(i+1),L)-cut(i),8,c);
  leg(x0,f,w);leg(x1-7>x0?x1-7:x0+3,!f,w);
- p(x1-2,y-3,5,10,w);p(x1-2,y+2,6,2,r);p(x1-1,y-9,10,9,w);p(x1+8,y-5,6,5,w);p(x1+13,y-6,2,3,k);p(x1-3,y-8+(wag?1:0),4,9,r);
+ p(x1-2,y-3,5,10,w);p(x1-2,y+2,6,2,'#e8472b');p(x1-1,y-9,10,9,w);p(x1+8,y-5,6,5,w);p(x1+13,y-6,2,3,k);p(x1-3,y-8+(wag?1:0),4,9,r);
  const bl=t%22<2&&!still;p(x1+5,y-6+(bl?1:0),2,bl?1:2,k);p(x1+9,y-1,4,1,'#8b7f6d');
  cx.clearRect(0,0,U,H);cx.fillStyle=k;for(const q of g.keys()){const[a,b]=q.split(',').map(Number);for(const[d,e]of[[1,0],[-1,0],[0,1],[0,-1]])if(!g.has((a+d)+','+(b+e)))cx.fillRect(a+d,b+e,1,1)}
- for(const[q,c]of g){const[a,b]=q.split(',').map(Number);cx.fillStyle=c;cx.fillRect(a,b,1,1)}}
-dog.onclick=()=>{hopN=8;seen=true};draw();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.target===dog)seen=e.isIntersecting;else if(e.isIntersecting&&!still)e.target.play().catch(()=>{});else e.target.pause()}),{threshold:.15});
-io.observe(dog);io.observe($('vid'));if(still)$('vid').controls=true;
-if(!still)setInterval(()=>{if(!seen||document.hidden)return;t++;if(hopN>0)hopN--;now+=(goal-now)*.16;if(Math.abs(goal-now)<.2)now=goal;draw()},110);
-const rz=new ResizeObserver(draw);rz.observe(dog.parentNode);
+ for(const[q,col]of g){const[a,b]=q.split(',').map(Number);cx.fillStyle=col;cx.fillRect(a,b,1,1)}}
+LD.forEach(draw);
+const io=new IntersectionObserver(es=>es.forEach(e=>{const o=LD.find(o=>o.el===e.target);if(o)o.seen=e.isIntersecting;else if(e.isIntersecting&&!still)e.target.play().catch(()=>{});else e.target.pause()}),{threshold:.15});
+LD.forEach(o=>io.observe(o.el));io.observe($('vid'));if(still)$('vid').controls=true;
+if(!still)setInterval(()=>{if(document.hidden)return;for(const o of LD){if(!o.seen)continue;o.t++;if(o.hop>0)o.hop--;o.now+=(o.goal-o.now)*.16;if(Math.abs(o.goal-o.now)<.1)o.now=o.goal;draw(o)}},110);
+const rz=new ResizeObserver(()=>LD.forEach(draw));rz.observe($('lds'));
 }</script>
 <script>
 // ===== 團購設定：要改價格、運費、截止日，改這裡就好 =====
 window.SHOP = {
   price: { box: 450 },
   shipping: 60,         // 7-11 取貨運費（每筆訂單）
-  limit: 30,            // 限量（實際扣庫存看試算表「團購清單」）
-  previewLeft: 30,      // 只有預覽版會用到
-  maxQty: 10,           // 每筆訂單最多幾盒
+  // 販售中的口味。實際庫存看訂單試算表「團購清單」的限量數量，這裡的 limit 只影響長狗的比例
+  items: [
+    { k:'choco', name:'巧克力', img:'choco.webp', color:'#d3b09a', campaign:'cookie-choco', limit:100 },
+    { k:'straw', name:'草莓',   img:'straw.webp', color:'#f9c3cf', campaign:'cookie-straw', limit:100 },
+    { k:'milk',  name:'牛奶',   img:'milk2.webp', color:'#f3ebdd', campaign:'cookie-milk',  limit:100 }
+  ],
+  soldItems: [{ name:'奶油', img:'butter.webp' }], // 已售完的口味，只顯示不能選
+  maxQty: 10,           // 每筆訂單，每款最多幾盒
   deadline: null,       // 收單時間；null = 賣完為止。例：'2027-01-10T23:59:59+08:00'
   leadText: '下單後大約兩週',
-  campaign: 'cookie-dots', // 訂單試算表「團購清單」裡的代號
+  campaign: 'cookie-dots-2', // 訂單試算表「團購清單」裡的代號
   sheetUrl: 'https://script.google.com/macros/s/AKfycby9VIk7DxDsiO_V4OWP8RuhNOahBrlCxTB4PYt8o4520A5t27b4SWae3MEbF-xqTnnRRg/exec', // 訂單試算表的收單程式；留空 = 測試模式
   storeUrl: 'https://script.google.com/macros/s/AKfycbwCQSc0FKIwEbsB362KTLHpkvaYfa3AEQ_1jqtXZERF-2I_VM5rGaBqqkJ5gVQ1lscpxQ/exec',
   ig: 'smooch_home',
-  bank: { name: '彰化銀行（009）', account: '22005113364100', memo: '小狗餅乾' }
+  bank: { name: '彰化銀行（009）', account: '22005113364100', memo: '小狗餅乾補貨' }
 };
 </script>
 <script>
@@ -277,29 +284,39 @@ if (end) {
   const day = `${f({month:'numeric', day:'numeric'})}（${f({weekday:'narrow'})}）`;
   $('pDead').textContent = `${day}${end.toLocaleTimeString('zh-TW', {timeZone:'Asia/Taipei', hour:'2-digit', minute:'2-digit', hour12:false})}`;
 }
-/* 庫存：left 是 null 代表還不知道剩幾個 */
-let left = null;
+/* 各口味的列 */
+$('qrows').innerHTML = S.items.map(i => `<div class="qrow" id="row-${i.k}" style="--c:${i.color}"><img src="${i.img}" alt=""><div>${i.name}<small id="s-${i.k}"></small></div><div class="stepper"><button type="button" data-k="${i.k}" data-d="-1" aria-label="${i.name}減少一盒">−</button><output id="q-${i.k}" aria-live="polite">0</output><button type="button" data-k="${i.k}" data-d="1" aria-label="${i.name}增加一盒">+</button></div></div>`).join('') + S.soldItems.map(i => `<div class="qrow no"><img src="${i.img}" alt=""><div>${i.name}</div><div>已售完</div></div>`).join('');
+
+/* 庫存：left[口味] 是 null 代表還不知道剩幾盒；只顯示剩餘數量，不顯示總數 */
+const left = Object.fromEntries(S.items.map(i => [i.k, null])), qty = Object.fromEntries(S.items.map(i => [i.k, 0]));
 function showStock(){
-  const known = left !== null, t = left > 0 ? `剩 ${left} 盒` : '賣完了';   // 只顯示剩餘數量，不顯示總數
-  $('left').hidden = $('rowStock').hidden = !known || (left > 0 && isClosed());
-  $('left').textContent = left > 0 ? `現在${t}` : t; $('pStock').textContent = t;
-  if (left === 0) { $('stockT').textContent = '狗已經短到不能再短了'; $('stockP').textContent = '謝謝大家把小狗帶回家。'; }
-  dispatchEvent(new CustomEvent('stock', {detail: known ? Math.min(30, left / S.limit * 30) : 30}));
+  const d = {};
+  for (const i of S.items) {
+    const n = left[i.k], t = n === null || (n > 0 && isClosed()) ? '' : n > 0 ? `剩 ${n} 盒` : '賣完了';
+    $('left-' + i.k).textContent = $('s-' + i.k).textContent = t; $('row-' + i.k).classList.toggle('no', n === 0);
+    d[i.k] = n === null ? 30 : Math.min(30, n / i.limit * 30);
+  }
+  dispatchEvent(new CustomEvent('stock', {detail: d}));
 }
 function soldOut(){
   if (!$('done').hidden) return;
-  $('barOrder').textContent = $('heroBtn').textContent = '已售完';
+  $('barOrder').textContent = $('heroBtn').textContent = '已售完'; $('stockT').textContent = '狗已經短到不能再短了'; $('stockP').textContent = '謝謝大家把小狗帶回家。';
   $('form').hidden = true; $('closed').hidden = true; $('sold').hidden = false; $('orderTitle').textContent = '賣完了';
 }
-function setLeft(n){
-  if (!Number.isFinite(n)) return;
-  left = Math.max(0, n); showStock();
-  if (left <= 0) soldOut();
-  else if (qty.box > left) { qty.box = left; render(); } else render();
+// 套用最新庫存；回傳 true 代表客人選的數量超過，已幫他調低
+function applyStock(){
+  let cutDown = false;
+  for (const i of S.items) if (left[i.k] !== null && qty[i.k] > left[i.k]) { qty[i.k] = left[i.k]; cutDown = true; }
+  showStock(); render();
+  if (S.items.every(i => left[i.k] === 0)) soldOut();
+  return cutDown;
 }
 async function loadStock(){
-  if (!live) { if (S.previewLeft !== null) setLeft(S.previewLeft); return; }
-  try { const j = await (await fetch(S.sheetUrl + '?campaign=' + encodeURIComponent(S.campaign))).json(); if ('left' in j) setLeft(j.left); } catch (_) {}
+  if (!live) { S.items.forEach(i => left[i.k] = i.limit); return applyStock(); }
+  await Promise.all(S.items.map(async i => {
+    try { const j = await (await fetch(S.sheetUrl + '?campaign=' + encodeURIComponent(i.campaign))).json(); if (Number.isFinite(j.left)) left[i.k] = Math.max(0, j.left); } catch (_) {}
+  }));
+  return applyStock();
 }
 const isClosed = () => end && Date.now() > end.getTime();
 function closeCheck(){
@@ -307,24 +324,24 @@ function closeCheck(){
   if (isClosed()) { if (!$('sold').hidden) return; $('form').hidden = true; $('closed').hidden = false; $('orderTitle').textContent = '已收單'; $('barOrder').textContent = $('heroBtn').textContent = '已收單'; showStock(); }
   else setTimeout(closeCheck, 30000);
 }
-closeCheck();
 
 /* 數量與金額 */
-const qty = {box:1};
-const calc = () => { const list = qty.box * S.price.box, ship = S.shipping; return {list, ship, total: list + ship}; };
+const boxes = () => S.items.reduce((a, i) => a + qty[i.k], 0);
+const calc = () => { const n = boxes(), list = n * S.price.box, ship = n ? S.shipping : 0; return {list, ship, total: list + ship}; };
 const kv = (a, b, c = '') => { const d = document.createElement('div'), x = document.createElement('span'), y = document.createElement('span'); d.className = 'kv ' + c; x.textContent = a; y.textContent = b; d.append(x, y); return d; };
+const picks = () => S.items.filter(i => qty[i.k]).map(i => kv(`${i.name} × ${qty[i.k]}`, money(qty[i.k] * S.price.box)));
 const rows = c => [kv('商品小計', money(c.list)), kv('7-11 運費', money(c.ship)), kv('應付金額', money(c.total), 'tot')].filter(Boolean);
-const maxOf = () => Math.min(S.maxQty, left === null ? S.limit : left);
+const maxOf = k => Math.min(S.maxQty, left[k] === null ? S.maxQty : left[k]);
 function render(){
   for (const k in qty) $('q-' + k).textContent = qty[k];
-  $$('.stepper button').forEach(b => b.disabled = +b.dataset.d < 0 ? qty[b.dataset.k] <= 1 : qty[b.dataset.k] >= maxOf(b.dataset.k));
-  $('sum').replaceChildren(...rows(calc()));
+  $$('.stepper button').forEach(b => b.disabled = +b.dataset.d < 0 ? qty[b.dataset.k] <= 0 : qty[b.dataset.k] >= maxOf(b.dataset.k));
+  $('sum').replaceChildren(...picks(), ...rows(calc()));
 }
-$$('.stepper button').forEach(b => b.onclick = () => { const k = b.dataset.k; qty[k] = Math.min(maxOf(k), Math.max(1, qty[k] + +b.dataset.d)); if (+b.dataset.d > 0) bark(b); $('msg').textContent = ''; render(); });
+$$('.stepper button').forEach(b => b.onclick = () => { const k = b.dataset.k; qty[k] = Math.min(maxOf(k), Math.max(0, qty[k] + +b.dataset.d)); if (+b.dataset.d > 0) bark(b); $('msg').textContent = ''; render(); });
 render();
 function bark(b){ const s = document.createElement('span'); s.className = 'bark'; s.textContent = '汪！'; s.setAttribute('aria-hidden', 'true'); b.parentNode.append(s); s.animate([{transform:'translateY(6px) scale(.5)',opacity:0},{transform:'translateY(-14px) rotate(-10deg)',opacity:1,offset:.35},{transform:'translateY(-26px) rotate(6deg)',opacity:0}], 750).onfinish = () => s.remove(); }
 
-showStock(); loadStock();
+showStock(); loadStock(); closeCheck();
 // 客人切回這個分頁時，重新抓一次剩餘數量
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('form').hidden && !$('submit').disabled) loadStock(); });
 
@@ -426,14 +443,13 @@ function orderIdFor(key){
 }
 // 等試算表回覆「存好了」才算成功
 async function sendOrder(d){
-  const order = {'訂單編號':d.orderId, '姓名':d.name, '手機':d.phone, 'IG':d.ig, '7-11 門市':d.store, '店號':d.storeId, '小狗餅乾':d.box,
+  const order = {'訂單編號':d.orderId, '姓名':d.name, '手機':d.phone, 'IG':d.ig, '7-11 門市':d.store, '店號':d.storeId, '小狗餅乾':d.box, ...d.items,
     '商品小計':d.subtotal, '運費':d.shipping, '應付金額':d.total, '備註':d.note};
   const stop = new AbortController(), t = setTimeout(() => stop.abort(), 40000);
   try {
     const res = await fetch(S.sheetUrl, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({campaign:S.campaign, order}), signal:stop.signal});
     const j = await res.json();
     if (!j.ok) { const er = new Error(j.error || 'failed'); er.left = j.left; throw er; }
-    if ('left' in j) { left = j.left; showStock(); }
     if (j.orderId !== d.orderId) throw new Error('mismatch');
   } finally { clearTimeout(t); }
 }
@@ -455,10 +471,16 @@ $('form').onsubmit = async e => {
     const f = document.querySelector('#form .bad input, #form .bad select'); if (f) f.focus();
     return;
   }
+  if (!boxes()) { $('msg').textContent = '請先選口味和數量。'; $('qrows').scrollIntoView({block:'center'}); return; }
   $('msg').textContent = '';
   if (!await askIg(ig)) { $('ig').focus(); $('ig').select(); return; }
+  const over = '剛剛有人先下單，有口味不夠了，已經幫你調整數量，請確認金額後再送出。這筆還沒成立。';
+  $('submit').disabled = true; $('submit').textContent = '確認庫存中…';
+  const cutDown = await loadStock();
+  $('submit').disabled = false; $('submit').textContent = '送出訂單';
+  if (cutDown || !boxes()) { $('msg').textContent = over; return; }
   const c = calc(), d = {name:v('name'), phone, ig:'@' + ig, store, storeId,
-    box:qty.box, subtotal:c.list, shipping:c.ship, total:c.total, note:v('note')};
+    box:boxes(), items:Object.fromEntries(S.items.map(i => [i.name, qty[i.k] || ''])), subtotal:c.list, shipping:c.ship, total:c.total, note:v('note')};
   d.orderId = orderIdFor(JSON.stringify(d));
   $('msg').textContent = ''; $('submit').disabled = true; $('submit').textContent = '送出中…';
   try {
@@ -466,19 +488,18 @@ $('form').onsubmit = async e => {
   } catch (err) {
     $('submit').disabled = false; $('submit').textContent = '送出訂單';
     if (err.message === 'soldout') {
-      setLeft(err.left);
-      $('msg').textContent = err.left > 0 ? `剛剛有人先下單，餅乾只剩 ${err.left} 盒，已經幫你調整數量，請確認金額後再送出。這筆還沒成立。` : '';
-      if (err.left <= 0) $('order').scrollIntoView();
+      await loadStock(); $('msg').textContent = over;
       return;
     }
     if (err.message === 'closed') { $('form').hidden = true; $('closed').hidden = false; $('orderTitle').textContent = '已收單'; return; }
     $('msg').textContent = `訂單還沒確認存好，請直接再按一次送出（不會重複下單），或私訊 IG @${S.ig}。`; return;
   }
   const amt = money(d.total);
-  $('rItems').replaceChildren(...[kv('訂單編號', d.orderId), kv('小狗鐵盒餅乾', d.box + ' 盒'), ...rows(c)].filter(Boolean));
+  $('rItems').replaceChildren(...[kv('訂單編號', d.orderId), ...picks(), ...rows(c)].filter(Boolean));
   $('rShip').replaceChildren(kv('收件人', d.name), kv('手機', d.phone), kv('IG', d.ig), kv('取貨門市', `${d.store}（${d.storeId}）`));
   $('bAmt').textContent = amt; $('cpAmt').dataset.v = d.total;
   $('form').hidden = true; $('done').hidden = false; $('orderTitle').textContent = live ? '收到你的訂單了' : '訂單完成畫面';
+  S.items.forEach(i => { if (left[i.k] !== null) left[i.k] -= qty[i.k]; }); showStock();
   $('order').scrollIntoView(); dispatchEvent(new Event('ordered'));
 };
 $('cpAcc').dataset.v = S.bank.account;
@@ -490,7 +511,7 @@ $$('.copy').forEach(b => b.onclick = async () => {
 /* 頁面更新時保留填寫中的內容 */
 const keep = ['name','phone','ig','store','storeId','note'], h = window.claude && window.claude.hot;
 if (h && h.snapshot) h.snapshot(() => $('done').hidden ? {qty:{...qty}, v:keep.map(k => $(k).value), agree:$('agree').checked, tin:$('tin').checked, manual} : {});
-if (h && h.ready) h.ready(d => { if (!d || !d.v) return; Object.assign(qty, d.qty); keep.forEach((k, i) => $(k).value = d.v[i] || ''); $('agree').checked = !!d.agree; $('tin').checked = !!d.tin; if (d.manual) setManual(true); render(); $('ig').dispatchEvent(new Event('input')); });
+if (h && h.ready) h.ready(d => { if (!d || !d.v) return; for (const k in qty) if (d.qty && Number.isInteger(d.qty[k])) qty[k] = d.qty[k]; keep.forEach((k, i) => $(k).value = d.v[i] || ''); $('agree').checked = !!d.agree; $('tin').checked = !!d.tin; if (d.manual) setManual(true); render(); $('ig').dispatchEvent(new Event('input')); });
 })();
 </script>
 </body></html>
