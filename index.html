@@ -49,7 +49,7 @@ h1,h2{font:400 clamp(33px,8.6vw,66px)/1.25 var(--px);text-wrap:balance}h2+p,h2+d
 #stock{background:var(--sky);overflow:hidden}.ld{margin-top:26px}.ld p{display:flex;gap:14px;font:22px/1.3 var(--px)}.ld canvas{display:block;width:100%;margin-top:-18px;image-rendering:pixelated;cursor:pointer}.ld i{display:block;height:8px;background:var(--ink);margin:0 calc(var(--g)*-1)}
 @media(min-width:900px){.ld canvas{margin-top:-60px}.ld i{margin:0}}
 </style>
-<section id="stock"><div class="w"><h2 id="stockT">賣越多，狗越短</h2><p id="stockP">三隻長狗，就是三款的庫存。</p><div id="lds"></div></div></section>
+<section id="stock"><div class="w"><h2 id="stockT">賣越多，狗越短</h2><p id="stockP">三隻長狗，就是這一波三款開放的數量。</p><div id="lds"></div></div></section>
 
 <style>
 #keep{background:var(--red);color:#fff}.shots{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:0 4px}.shots>*{width:100%;object-fit:cover}#vid{grid-column:1/-1;aspect-ratio:4/5}.shots img{aspect-ratio:3/4}
@@ -139,7 +139,7 @@ footer{background:var(--yel);display:flex;justify-content:space-between;padding:
       <button class="btn" id="submit" type="submit">送出訂單</button>
     </form>
 
-    <div id="sold" hidden><p><b>小狗都被領養了。</b></p><p>謝謝大家！補貨時間不一定，下次可能會是不同的鐵盒。想知道補貨消息，歡迎私訊 IG <a data-ig></a>。</p></div>
+    <div id="sold" hidden><p><b>這一波的小狗都被領養了。</b></p><p>謝謝大家！想知道下一波什麼時候開放，歡迎私訊 IG <a data-ig></a>。</p></div>
     <p id="closed" hidden>這一團已經收單了，謝謝大家。有問題歡迎私訊 IG <a data-ig></a>。</p>
 
     <div id="done" hidden>
@@ -274,7 +274,7 @@ const money = n => 'NT$' + n.toLocaleString('en-US');
 $$('[data-p]').forEach(e => e.textContent = money(S.price[e.dataset.p]));
 $('pShip').textContent = `7-11 門市取貨，每筆訂單 ${S.shipping} 元`;
 $('pLead').textContent = S.leadText;
-$('pDead').textContent = `售完為止`;
+$('pDead').textContent = `這波售完為止`;
 $$('[data-ig]').forEach(a => { a.href = `https://www.instagram.com/${S.ig}/`; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '@' + S.ig; });
 $('dm').href = 'https://ig.me/m/' + S.ig;
 $('memo').textContent = S.bank.memo; $('bName').textContent = S.bank.name; $('bAcc').textContent = S.bank.account;
@@ -294,7 +294,7 @@ const left = Object.fromEntries(S.items.map(i => [i.k, null])), qty = Object.fro
 function showStock(){
   const d = {};
   for (const i of S.items) {
-    const n = left[i.k], t = n === null || (n > 0 && isClosed()) ? '' : n > 0 ? `剩 ${n} 盒` : '賣完了';
+    const n = left[i.k], t = n === null || (n > 0 && isClosed()) ? '' : n > 0 ? `這波還有 ${n} 盒` : '這波賣完了';
     $('left-' + i.k).textContent = $('s-' + i.k).textContent = t; $('row-' + i.k).classList.toggle('no', n === 0);
     d[i.k] = n === null ? 30 : Math.min(30, n / i.limit * 30);
   }
@@ -302,8 +302,8 @@ function showStock(){
 }
 function soldOut(){
   if (!$('done').hidden) return;
-  $('barOrder').textContent = $('heroBtn').textContent = '已售完'; $('stockT').textContent = '狗已經短到不能再短了'; $('stockP').textContent = '謝謝大家把小狗帶回家。';
-  $('form').hidden = true; $('closed').hidden = true; $('sold').hidden = false; $('orderTitle').textContent = '賣完了';
+  $('barOrder').textContent = $('heroBtn').textContent = '這波售完'; $('stockT').textContent = '狗已經短到不能再短了'; $('stockP').textContent = '謝謝大家把小狗帶回家。';
+  $('form').hidden = true; $('closed').hidden = true; $('sold').hidden = false; $('orderTitle').textContent = '這波賣完了';
 }
 // 套用最新庫存；回傳 true 代表客人選的數量超過，已幫他調低
 function applyStock(){
