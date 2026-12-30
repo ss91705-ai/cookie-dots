@@ -89,7 +89,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:32px;background:#ff
 .err{display:none;color:var(--bad);font-size:14px;margin-top:4px}.bad .err{display:block}.bad input[type=text],.bad input[type=tel],.bad select{border-color:var(--bad)}
 .picked{margin-top:8px;font-size:15px;overflow-wrap:anywhere}.link{border:0;background:none;padding:10px 0;color:var(--soft);font:500 15px "Noto Sans TC",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .chk{display:grid;grid-template-columns:24px 1fr;gap:12px;cursor:pointer}.chk input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--red)}.chk.bad{color:var(--bad)}
-.sum{margin-top:28px;border-top:3px solid;padding-top:12px}.kv{display:flex;justify-content:space-between;gap:16px;padding:3px 0}.kv span:first-child{color:var(--soft);flex:none}.kv span:last-child{text-align:right;overflow-wrap:anywhere}.kv.tot{font-weight:700;align-items:baseline}.kv.tot span:first-child{color:inherit}.kv.tot span:last-child{font:34px/1.3 var(--px)}
+.again{background:#f3ebdd;border:3px solid var(--ink);padding:14px}.again p{margin:10px 0 0 36px;font-size:15px}.sum{margin-top:28px;border-top:3px solid;padding-top:12px}.kv{display:flex;justify-content:space-between;gap:16px;padding:3px 0}.kv span:first-child{color:var(--soft);flex:none}.kv span:last-child{text-align:right;overflow-wrap:anywhere}.kv.tot{font-weight:700;align-items:baseline}.kv.tot span:first-child{color:inherit}.kv.tot span:last-child{font:34px/1.3 var(--px)}
 .msg{color:var(--bad);min-height:30px;font-size:16px}.test{background:var(--sky);padding:9px 14px;font-size:15px;margin-top:18px}
 .card{border-top:3px solid;padding:14px 0 6px;margin-top:22px}.card h3{margin:0 0 6px;font-size:18px}.card ol{padding-left:1.3em;margin:0;display:grid;gap:10px}
 .bank div{display:flex;align-items:center;gap:10px;min-height:50px;border-bottom:1px solid var(--line)}.bank span{color:var(--soft);width:36px;flex:none}.bank b{flex:1}.copy{border:2px solid;background:none;color:inherit;font:500 14px "Noto Sans TC",sans-serif;min-height:40px;padding:0 14px;cursor:pointer}
@@ -130,6 +130,8 @@ footer{background:var(--yel);display:flex;justify-content:space-between;padding:
         <div class="field"><label for="note">備註<span class="hint">選填</span></label><textarea id="note"></textarea></div>
         <label class="chk" id="c-agree"><input type="checkbox" id="agree"><span>我了解這是團購預購商品，下單後不棄單，並會依指示完成付款。</span></label>
         <label class="chk" id="c-tin"><input type="checkbox" id="tin"><span>我了解鐵盒經過國際運送，外觀可能有輕微碰撞、凹痕或刮痕。介意外盒狀況的話，請勿下單。</span></label>
+        <div class="again"><label class="chk"><input type="checkbox" id="again"><span><b>有訂過上一團（奶油款）的，請打勾</b></span></label>
+          <p id="againMsg" aria-live="polite" hidden>這次會跟你上一團的餅乾合併出貨，運費 <span id="againFee"></span> 元已經扣掉了。手機請填跟上一團一樣的，方便我們核對。</p></div>
       </div>
 
       <div class="sum" id="sum"></div>
@@ -327,10 +329,10 @@ function closeCheck(){
 
 /* 數量與金額 */
 const boxes = () => S.items.reduce((a, i) => a + qty[i.k], 0);
-const calc = () => { const n = boxes(), list = n * S.price.box, ship = n ? S.shipping : 0; return {list, ship, total: list + ship}; };
+const calc = () => { const n = boxes(), list = n * S.price.box, ship = n && !$('again').checked ? S.shipping : 0; return {list, ship, total: list + ship}; };
 const kv = (a, b, c = '') => { const d = document.createElement('div'), x = document.createElement('span'), y = document.createElement('span'); d.className = 'kv ' + c; x.textContent = a; y.textContent = b; d.append(x, y); return d; };
 const picks = () => S.items.filter(i => qty[i.k]).map(i => kv(`${i.name} × ${qty[i.k]}`, money(qty[i.k] * S.price.box)));
-const rows = c => [kv('商品小計', money(c.list)), kv('7-11 運費', money(c.ship)), kv('應付金額', money(c.total), 'tot')].filter(Boolean);
+const rows = c => [kv('商品小計', money(c.list)), kv('7-11 運費', $('again').checked ? '合併出貨，免運' : money(c.ship)), kv('應付金額', money(c.total), 'tot')].filter(Boolean);
 const maxOf = k => Math.min(S.maxQty, left[k] === null ? S.maxQty : left[k]);
 function render(){
   for (const k in qty) $('q-' + k).textContent = qty[k];
@@ -338,6 +340,8 @@ function render(){
   $('sum').replaceChildren(...picks(), ...rows(calc()));
 }
 $$('.stepper button').forEach(b => b.onclick = () => { const k = b.dataset.k; qty[k] = Math.min(maxOf(k), Math.max(0, qty[k] + +b.dataset.d)); if (+b.dataset.d > 0) bark(b); $('msg').textContent = ''; render(); });
+$('againFee').textContent = S.shipping;
+$('again').onchange = () => { $('againMsg').hidden = !$('again').checked; render(); };
 render();
 function bark(b){ const s = document.createElement('span'); s.className = 'bark'; s.textContent = '汪！'; s.setAttribute('aria-hidden', 'true'); b.parentNode.append(s); s.animate([{transform:'translateY(6px) scale(.5)',opacity:0},{transform:'translateY(-14px) rotate(-10deg)',opacity:1,offset:.35},{transform:'translateY(-26px) rotate(6deg)',opacity:0}], 750).onfinish = () => s.remove(); }
 
@@ -480,7 +484,7 @@ $('form').onsubmit = async e => {
   $('submit').disabled = false; $('submit').textContent = '送出訂單';
   if (cutDown || !boxes()) { $('msg').textContent = over; return; }
   const c = calc(), d = {name:v('name'), phone, ig:'@' + ig, store, storeId,
-    box:boxes(), items:Object.fromEntries(S.items.map(i => [i.name, qty[i.k] || ''])), subtotal:c.list, shipping:c.ship, total:c.total, note:v('note')};
+    box:boxes(), items:Object.fromEntries(S.items.map(i => [i.name, qty[i.k] || ''])), subtotal:c.list, shipping:c.ship, total:c.total, note:[$('again').checked && '【合併出貨：有訂過上一團】', v('note')].filter(Boolean).join(' ')};
   d.orderId = orderIdFor(JSON.stringify(d));
   $('msg').textContent = ''; $('submit').disabled = true; $('submit').textContent = '送出中…';
   try {
@@ -496,7 +500,7 @@ $('form').onsubmit = async e => {
   }
   const amt = money(d.total);
   $('rItems').replaceChildren(...[kv('訂單編號', d.orderId), ...picks(), ...rows(c)].filter(Boolean));
-  $('rShip').replaceChildren(kv('收件人', d.name), kv('手機', d.phone), kv('IG', d.ig), kv('取貨門市', `${d.store}（${d.storeId}）`));
+  $('rShip').replaceChildren(kv('收件人', d.name), kv('手機', d.phone), kv('IG', d.ig), kv('取貨門市', `${d.store}（${d.storeId}）`), ...($('again').checked ? [kv('出貨方式', '跟上一團合併出貨，運費已扣除')] : []));
   $('bAmt').textContent = amt; $('cpAmt').dataset.v = d.total;
   $('form').hidden = true; $('done').hidden = false; $('orderTitle').textContent = live ? '收到你的訂單了' : '訂單完成畫面';
   S.items.forEach(i => { if (left[i.k] !== null) left[i.k] -= qty[i.k]; }); showStock();
@@ -510,8 +514,8 @@ $$('.copy').forEach(b => b.onclick = async () => {
 });
 /* 頁面更新時保留填寫中的內容 */
 const keep = ['name','phone','ig','store','storeId','note'], h = window.claude && window.claude.hot;
-if (h && h.snapshot) h.snapshot(() => $('done').hidden ? {qty:{...qty}, v:keep.map(k => $(k).value), agree:$('agree').checked, tin:$('tin').checked, manual} : {});
-if (h && h.ready) h.ready(d => { if (!d || !d.v) return; for (const k in qty) if (d.qty && Number.isInteger(d.qty[k])) qty[k] = d.qty[k]; keep.forEach((k, i) => $(k).value = d.v[i] || ''); $('agree').checked = !!d.agree; $('tin').checked = !!d.tin; if (d.manual) setManual(true); render(); $('ig').dispatchEvent(new Event('input')); });
+if (h && h.snapshot) h.snapshot(() => $('done').hidden ? {qty:{...qty}, v:keep.map(k => $(k).value), agree:$('agree').checked, tin:$('tin').checked, again:$('again').checked, manual} : {});
+if (h && h.ready) h.ready(d => { if (!d || !d.v) return; for (const k in qty) if (d.qty && Number.isInteger(d.qty[k])) qty[k] = d.qty[k]; keep.forEach((k, i) => $(k).value = d.v[i] || ''); $('agree').checked = !!d.agree; $('tin').checked = !!d.tin; $('again').checked = !!d.again; $('againMsg').hidden = !d.again; if (d.manual) setManual(true); render(); $('ig').dispatchEvent(new Event('input')); });
 })();
 </script>
 </body></html>
